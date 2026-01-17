@@ -1,0 +1,27 @@
+---
+- name: Provision Tesla Test Bench (Uno Q)
+  hosts: all
+  become: yes
+  tasks:
+    - name: Update Apt Cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Install Core Telemetry & Logic Tools
+      apt:
+        name:
+          - python3-pip
+          - python3-venv
+          - htop            # For resource monitoring
+          - git
+          - i2c-tools       # For hardware debugging
+          - usbutils        # For verifying USB peripherals
+        state: present
+
+    - name: Install Python Hardware Libraries
+      pip:
+        name:
+          - pyserial        # Crucial for talking to the MCU side
+          - pytest          # The industry standard test runner
+        break_system_packages: true  # Required on newer Debian versions
